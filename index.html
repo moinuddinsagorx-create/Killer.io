@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CC Killer - ZS CLUB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Background & Body Styles */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Dark, energetic background matching the theme */
+    background: linear-gradient(135deg, #05001a, #0a0033, #001a66);
+    color: white;
+}
+
+/* Container for the main content */
+.killer-container {
+    width: 90%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 20px;
+    /* Semi-transparent dark card look */
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 40px rgba(0, 150, 255, 0.3);
+    text-align: center;
+    animation: fadeIn 0.5s ease-out;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Title Styling */
+.title {
+    font-size: 44px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    /* Neon Blue/Cyan effect */
+    color: #00eaff; 
+    text-shadow: 0 0 10px #00eaff, 0 0 20px rgba(0, 234, 255, 0.5);
+}
+
+/* Input Box Styling */
+.input-box {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 2px solid #00eaff; /* Blue border */
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    font-size: 16px;
+    outline: none;
+    resize: vertical; /* Allow vertical resizing for better input */
+    min-height: 100px; /* Larger area for CC data */
+    transition: border-color 0.3s ease;
+}
+.input-box::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+.input-box:focus {
+    border-color: #3395ff;
+    box-shadow: 0 0 10px rgba(51, 149, 255, 0.5);
+}
+
+/* Button Styling (The "Kill" Button) */
+.kill-btn {
+    width: 100%;
+    padding: 14px 20px;
+    background: #e63946; /* Killer Red/Aggressive color */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.kill-btn:hover {
+    background: #ff5768;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 87, 104, 0.6);
+}
+.kill-btn:active {
+    transform: translateY(0);
+}
+
+/* Message Display Styling */
+#message {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    opacity: 0; /* Initially hidden */
+    transition: opacity 0.4s ease, background 0.4s ease;
+}
+
+.success {
+    background: #28a745; /* Green for success */
+    box-shadow: 0 0 15px rgba(40, 167, 69, 0.4);
+    opacity: 1;
+}
+
+.error {
+    background: #ffc107; /* Yellow/Warning for error */
+    color: #333; /* Darker text for visibility */
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.4);
+    opacity: 1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="killer-container">
+    <div class="title">🔥 CC Killer</div>
+    
+    <textarea id="ccInput" class="input-box" placeholder="Enter CC/Data here to Kill..."></textarea>
+    
+    <button class="kill-btn" onclick="killCC()">
+        KILL CC & DATA
+    </button>
+    
+    <div id="message"></div>
+</div>
+
+<script>
+function killCC() {
+    const input = document.getElementById('ccInput');
+    const messageEl = document.getElementById('message');
+    const ccData = input.value.trim();
+    
+    // Reset previous message style
+    messageEl.className = '';
+    messageEl.style.opacity = 0;
+    
+    // Simple check for content
+    if (ccData.length > 0) {
+        // Success case (Data found)
+        messageEl.innerText = "SUCCESS FULLY KILLED! Data destroyed.";
+        messageEl.classList.add('success');
+        
+        // Optional: Clear input after successful 'kill'
+        // input.value = ''; 
+    } else {
+        // Error case (Input is empty)
+        messageEl.innerText = "Please input CC/Data to Kill. Operation Failed!";
+        messageEl.classList.add('error');
+    }
+
+    // Display the message with fade-in effect
+    setTimeout(() => {
+        messageEl.style.opacity = 1;
+    }, 10); // Small delay for transition
+}
+</script>
+
+</body>
+</html>
